@@ -4,7 +4,7 @@ const clubsData = [
   {
     id: "real",
     club: "Real Madrid",
-    coverImage: "images/real.jpg",
+    coverImage: "images/real.jpeg",
     variants: [
       {
         id: "real-blanc",
@@ -13,7 +13,7 @@ const clubsData = [
         price: 15000,
         sizes: ["S", "M", "L", "XL"],
         status: "Disponible",
-        image: "images/real.jpg"
+        image: "images/real.jpeg"
       },
       {
         id: "real-noir",
