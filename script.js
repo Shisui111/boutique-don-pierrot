@@ -232,6 +232,12 @@ const backToClubsBtn = document.getElementById("backToClubsBtn");
 const quickBackBtn = document.getElementById("quickBackBtn");
 const clubCountStat = document.getElementById("clubCountStat");
 
+const lightboxModal = document.getElementById("lightboxModal");
+const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+const lightboxClose = document.getElementById("lightboxClose");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
 if (clubCountStat) {
   clubCountStat.textContent = `${clubsData.length} Clubs`;
 }
@@ -249,6 +255,26 @@ function buildWaUrl(clubName, variant, size) {
 
 function matchesStatusFilter(status) {
   return currentFilter === "Tous" || status === currentFilter;
+}
+
+function openLightbox(src, captionText) {
+  if (!lightboxModal || !lightboxImg || !src) return;
+  lightboxImg.src = src;
+  lightboxImg.alt = captionText || "Aperçu du maillot";
+  if (lightboxCaption) {
+    lightboxCaption.textContent = captionText || "";
+  }
+  lightboxModal.classList.remove("hidden");
+  lightboxModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  if (!lightboxModal || !lightboxImg) return;
+  lightboxModal.classList.add("hidden");
+  lightboxModal.setAttribute("aria-hidden", "true");
+  lightboxImg.src = "";
+  document.body.style.overflow = "";
 }
 
 function goBackToAllClubs() {
@@ -334,6 +360,16 @@ function renderClubsOverview() {
         </div>
       </div>
     `;
+
+    const imgEl = card.querySelector(".card-visual img");
+    if (imgEl) {
+      imgEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (imgEl.style.display !== "none" && imgEl.getAttribute("src")) {
+          openLightbox(imgEl.getAttribute("src"), `${clubObj.club} — Dès ${formatFCFA(minPrice)}`);
+        }
+      });
+    }
 
     grid.appendChild(card);
   });
@@ -443,6 +479,16 @@ function renderClubVariants() {
       </div>
     `;
 
+    const imgEl = card.querySelector(".card-visual img");
+    if (imgEl) {
+      imgEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (imgEl.style.display !== "none" && imgEl.getAttribute("src")) {
+          openLightbox(imgEl.getAttribute("src"), `${variant.modelName} — ${formatFCFA(variant.price)}`);
+        }
+      });
+    }
+
     grid.appendChild(card);
   });
 
@@ -490,6 +536,20 @@ filterButtons.forEach((btn) => {
     currentFilter = btn.dataset.filter;
     renderView();
   });
+});
+
+if (lightboxClose) {
+  lightboxClose.addEventListener("click", closeLightbox);
+}
+
+if (lightboxBackdrop) {
+  lightboxBackdrop.addEventListener("click", closeLightbox);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightboxModal && !lightboxModal.classList.contains("hidden")) {
+    closeLightbox();
+  }
 });
 
 renderView();
