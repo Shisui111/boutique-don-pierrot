@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La boutique de Don Pierrot — Maillots</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="badge-top">DROP &amp; COLLECTION • MAILLOTS</span>
+        <h1>La boutique de Don Pierrot</h1>
+        <p class="hero-desc">
+          Sélectionne un club pour découvrir toutes ses tenues disponibles (domicile, extérieur, éditions spéciales &amp; hors série) et commander direct sur WhatsApp.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="clubCountStat">9 Clubs</strong>
+            <span>À l'affiche</span>
+          </div>
+          <div class="stat">
+            <strong>Direct WhatsApp</strong>
+            <span>Réponse rapide</span>
+          </div>
+          <div class="stat">
+            <strong>S → XL</strong>
+            <span>Selon arrivage</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-spotlight">
+        <div class="spotlight-label">À LA UNE</div>
+        <div class="spotlight-title">Real • Barça • PSG • Dortmund</div>
+        <p class="spotlight-text">Tenues classiques, coloris spéciaux &amp; hors série — Chelsea, Liverpool, Arsenal, Inter &amp; Bayern aussi à l'affiche.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-bar">
+    <div class="container controls-inner">
+      <input type="search" id="searchInput" class="search-input" placeholder="Rechercher un club ou un modèle (Real, blanc, noir, hors série...)">
+      <div class="filter-group" id="statusFilters">
+        <button class="filter-pill active" data-filter="Tous">Tous</button>
+        <button class="filter-pill" data-filter="Disponible">Disponibles</button>
+        <button class="filter-pill" data-filter="Indisponible">Articles indisponibles</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="clubBanner" class="club-banner hidden">
+      <button type="button" id="backToClubsBtn" class="back-btn">← Tous les clubs</button>
+      <div class="club-banner-info">
+        <span class="club-banner-label">CLUB SÉLECTIONNÉ</span>
+        <h2 id="selectedClubTitle">Nom du club</h2>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div class="section-title-group">
+        <h2 id="sectionTitle">Clubs à l'affiche</h2>
+        <button type="button" id="quickBackBtn" class="back-btn hidden">← Tous les clubs</button>
+      </div>
+      <span id="resultCount" class="result-count"></span>
+    </div>
+
+    <div id="catalogueGrid" class="jersey-grid"></div>
+
+    <section class="info-strip">
+      <div class="info-card">
+        <span class="info-num">01</span>
+        <h3>Clique sur un club</h3>
+        <p>Découvre toutes les tenues proposées pour ce club : couleurs variées, éditions et modèles hors série.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-num">02</span>
+        <h3>Choisis le modèle &amp; la taille</h3>
+        <p>Sélectionne ta taille directement sur la fiche du maillot qui t'intéresse.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-num">03</span>
+        <h3>Commande direct sur WhatsApp</h3>
+        <p>Le club, le modèle précis, la taille et le prix sont pré-remplis dans ton message.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <strong>La boutique de Don Pierrot</strong>
+        <p>Maillots de football • Commande directe WhatsApp</p>
+      </div>
+      <div class="footer-note">
+        <span>Besoin d'un modèle précis ou hors série ? Écris-nous sur WhatsApp.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
