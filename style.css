@@ -528,8 +528,136 @@ body {
   color: var(--text-muted);
 }
 
+/* Tablettes et petits écrans */
 @media (max-width: 820px) {
   .hero-inner {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile : 2 colonnes et cartes compactes pour voir 2 rangées (4 maillots) */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  /* Hero et bloc spotlight plus compacts pour faire remonter la grille */
+  .hero {
+    padding: 20px 0 16px;
+  }
+
+  .hero-desc,
+  .hero-stats,
+  .hero-spotlight {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 1.55rem;
+  }
+
+  /* Barre de recherche + filtres compacte */
+  .controls-bar {
+    padding: 10px 0;
+  }
+
+  .controls-inner {
+    gap: 8px;
+  }
+
+  .search-input {
+    min-width: 100%;
+    padding: 8px 12px;
+    font-size: 0.86rem;
+    border-radius: 10px;
+  }
+
+  .filter-pill {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+
+  .section-heading {
+    margin: 14px 0 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.05rem;
+  }
+
+  /* 2 maillots côte à côte */
+  .jersey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Hauteur réduite pour caser 2 rangées à l'écran */
+  .card-visual {
+    height: 112px;
+  }
+
+  .img-placeholder {
+    padding: 8px;
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .img-placeholder strong {
+    font-size: 0.78rem;
+    margin-bottom: 2px;
+  }
+
+  .card-badge {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 0.65rem;
+  }
+
+  .card-body {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .card-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .club-tag {
+    font-size: 0.65rem;
+  }
+
+  .card-price {
+    font-size: 0.88rem;
+  }
+
+  .card-name {
+    font-size: 0.86rem;
+    line-height: 1.2;
+  }
+
+  .card-subtitle-edition,
+  .sizes-label,
+  .size-selector {
+    display: none;
+  }
+
+  .card-cta {
+    padding-top: 4px;
+  }
+
+  .select-club-btn,
+  .wa-btn {
+    padding: 7px 8px;
+    font-size: 0.76rem;
+    border-radius: 9px;
+  }
+
+  .info-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 24px 0 28px;
   }
 }
