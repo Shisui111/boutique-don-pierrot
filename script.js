@@ -1,219 +1,149 @@
 const WHATSAPP_NUMBER = "24174119130";
 
+const ADULT_SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+
+function createClubVariants(slug, clubName, mainImage) {
+  return [
+    {
+      id: `${slug}-dom`,
+      modelName: `${clubName} - Tenue Domicile`,
+      edition: "Domicile / Classique",
+      sizes: ADULT_SIZES,
+      status: "Disponible",
+      image: mainImage
+    },
+    {
+      id: `${slug}-ext`,
+      modelName: `${clubName} - Tenue Extérieure`,
+      edition: "Extérieur",
+      sizes: ADULT_SIZES,
+      status: "Disponible",
+      image: `images/${slug}-ext.jpeg`
+    },
+    {
+      id: `${slug}-vintage`,
+      modelName: `${clubName} - Maillot Vintage`,
+      edition: "Maillots vintage",
+      sizes: ADULT_SIZES,
+      status: "Disponible",
+      image: `images/${slug}-vintage.jpeg`
+    },
+    {
+      id: `${slug}-survet`,
+      modelName: `${clubName} - Survêtement`,
+      edition: "Survêtement",
+      sizes: ADULT_SIZES,
+      status: "Disponible",
+      image: `images/${slug}-survet.jpeg`
+    },
+    {
+      id: `${slug}-enfant`,
+      modelName: `${clubName} - Maillot Enfant`,
+      edition: "Maillot enfant",
+      sizes: [],
+      status: "Disponible",
+      image: `images/${slug}-enfant.jpeg`
+    }
+  ];
+}
+
 const clubsData = [
   {
     id: "real",
     club: "Real Madrid",
     coverImage: "images/real.jpeg",
     variants: [
+      ...createClubVariants("real", "Real Madrid", "images/real.jpeg"),
       {
-        id: "real-blanc",
-        modelName: "Real Madrid — Tenue Blanche",
-        edition: "Domicile / Classique",
-        price: 15000,
-        sizes: ["S", "M", "L", "XL"],
+        id: "real-third",
+        modelName: "Real Madrid - 3e Tenue (Third)",
+        edition: "Third",
+        sizes: ADULT_SIZES,
         status: "Disponible",
-        image: "images/real.jpeg"
-      },
-      {
-        id: "real-noir",
-        modelName: "Real Madrid — Tenue Noire",
-        edition: "Édition Spéciale",
-        price: 16000,
-        sizes: ["M", "L", "XL"],
-        status: "Disponible",
-        image: "images/real-noir.jpg"
-      },
-      {
-        id: "real-hs",
-        modelName: "Real Madrid — Modèle Hors Série",
-        edition: "Hors Série",
-        price: 18000,
-        sizes: ["M", "L"],
-        status: "Indisponible",
-        image: "images/real-hs.jpg"
+        image: "images/real-third.jpeg"
       }
     ]
   },
   {
     id: "barca",
     club: "FC Barcelone",
-    coverImage: "images/barca.jpg",
-    variants: [
-      {
-        id: "barca-dom",
-        modelName: "Barça — Tenue Principale",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["S", "M", "L", "XL"],
-        status: "Disponible",
-        image: "images/barca.jpg"
-      },
-      {
-        id: "barca-hs",
-        modelName: "Barça — Édition Hors Série",
-        edition: "Hors Série",
-        price: 18000,
-        sizes: ["M", "L", "XL"],
-        status: "Disponible",
-        image: "images/barca-hs.jpg"
-      }
-    ]
-  },
-  {
-    id: "dortmund",
-    club: "Borussia Dortmund",
-    coverImage: "images/dortmund.jpg",
-    variants: [
-      {
-        id: "bvb-dom",
-        modelName: "Dortmund — Tenue Jaune & Noir",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["M", "L", "XL"],
-        status: "Disponible",
-        image: "images/dortmund.jpg"
-      },
-      {
-        id: "bvb-hs",
-        modelName: "Dortmund — Modèle Hors Série",
-        edition: "Hors Série",
-        price: 17500,
-        sizes: ["L", "XL"],
-        status: "Disponible",
-        image: "images/dortmund-hs.jpg"
-      }
-    ]
-  },
-  {
-    id: "psg",
-    club: "Paris Saint-Germain",
-    coverImage: "images/psg.jpg",
-    variants: [
-      {
-        id: "psg-dom",
-        modelName: "Paris — Tenue Domicile",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["S", "M", "L", "XL"],
-        status: "Disponible",
-        image: "images/psg.jpg"
-      },
-      {
-        id: "psg-hs",
-        modelName: "Paris — Édition Hors Série",
-        edition: "Hors Série",
-        price: 18000,
-        sizes: ["S", "M", "L"],
-        status: "Disponible",
-        image: "images/psg-hs.jpg"
-      }
-    ]
-  },
-  {
-    id: "chelsea",
-    club: "Chelsea",
-    coverImage: "images/chelsea.jpg",
-    variants: [
-      {
-        id: "chelsea-dom",
-        modelName: "Chelsea — Tenue Principale",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["M", "L", "XL"],
-        status: "Indisponible",
-        image: "images/chelsea.jpg"
-      }
-    ]
-  },
-  {
-    id: "liverpool",
-    club: "Liverpool",
-    coverImage: "images/liverpool.jpg",
-    variants: [
-      {
-        id: "liv-dom",
-        modelName: "Liverpool — Tenue Rouge",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["S", "M", "L"],
-        status: "Disponible",
-        image: "images/liverpool.jpg"
-      },
-      {
-        id: "liv-hs",
-        modelName: "Liverpool — Modèle Hors Série",
-        edition: "Hors Série",
-        price: 17500,
-        sizes: ["M", "L"],
-        status: "Disponible",
-        image: "images/liverpool-hs.jpg"
-      }
-    ]
-  },
-  {
-    id: "arsenal",
-    club: "Arsenal",
-    coverImage: "images/arsenal.jpg",
-    variants: [
-      {
-        id: "ars-dom",
-        modelName: "Arsenal — Tenue Domicile",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["M", "L", "XL"],
-        status: "Disponible",
-        image: "images/arsenal.jpg"
-      }
-    ]
+    coverImage: "images/barca.jpeg",
+    variants: createClubVariants("barca", "FC Barcelone", "images/barca.jpeg")
   },
   {
     id: "inter",
     club: "Inter Milan",
-    coverImage: "images/inter.jpg",
-    variants: [
-      {
-        id: "inter-dom",
-        modelName: "Inter — Tenue Principale",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["M", "L"],
-        status: "Indisponible",
-        image: "images/inter.jpg"
-      }
-    ]
+    coverImage: "images/inter.jpeg",
+    variants: createClubVariants("inter", "Inter Milan", "images/inter.jpeg")
   },
   {
     id: "bayern",
     club: "Bayern Munich",
-    coverImage: "images/bayern.jpg",
-    variants: [
-      {
-        id: "bayern-dom",
-        modelName: "Bayern — Tenue Domicile",
-        edition: "Domicile",
-        price: 15000,
-        sizes: ["S", "M", "L", "XL"],
-        status: "Disponible",
-        image: "images/bayern.jpg"
-      },
-      {
-        id: "bayern-hs",
-        modelName: "Bayern — Modèle Hors Série",
-        edition: "Hors Série",
-        price: 18000,
-        sizes: ["M", "L", "XL"],
-        status: "Disponible",
-        image: "images/bayern-hs.jpg"
-      }
-    ]
+    coverImage: "images/bayern.jpeg",
+    variants: createClubVariants("bayern", "Bayern Munich", "images/bayern.jpeg")
+  },
+  {
+    id: "arsenal",
+    club: "Arsenal",
+    coverImage: "images/arsenal.jpeg",
+    variants: createClubVariants("arsenal", "Arsenal", "images/arsenal.jpeg")
+  },
+  {
+    id: "chelsea",
+    club: "Chelsea",
+    coverImage: "images/chelsea.jpeg",
+    variants: createClubVariants("chelsea", "Chelsea", "images/chelsea.jpeg")
+  },
+  {
+    id: "juventus",
+    club: "Juventus",
+    coverImage: "images/juventus.jpeg",
+    variants: createClubVariants("juventus", "Juventus", "images/juventus.jpeg")
+  },
+  {
+    id: "milan",
+    club: "AC Milan",
+    coverImage: "images/milan.jpeg",
+    variants: createClubVariants("milan", "AC Milan", "images/milan.jpeg")
+  },
+  {
+    id: "atletico",
+    club: "Atlético de Madrid",
+    coverImage: "images/atletico.jpeg",
+    variants: createClubVariants("atletico", "Atlético de Madrid", "images/atletico.jpeg")
+  },
+  {
+    id: "man-utd",
+    club: "Manchester United",
+    coverImage: "images/man-utd.jpeg",
+    variants: createClubVariants("man-utd", "Manchester United", "images/man-utd.jpeg")
+  },
+  {
+    id: "man-city",
+    club: "Manchester City",
+    coverImage: "images/man-city.jpeg",
+    variants: createClubVariants("man-city", "Manchester City", "images/man-city.jpeg")
+  },
+  {
+    id: "liverpool",
+    club: "Liverpool",
+    coverImage: "images/liverpool.jpeg",
+    variants: createClubVariants("liverpool", "Liverpool", "images/liverpool.jpeg")
+  },
+  {
+    id: "psg",
+    club: "Paris Saint-Germain",
+    coverImage: "images/psg.jpeg",
+    variants: createClubVariants("psg", "Paris Saint-Germain", "images/psg.jpeg")
   }
 ];
 
 const selectedSizes = {};
 clubsData.forEach((clubObj) => {
   clubObj.variants.forEach((v) => {
-    selectedSizes[v.id] = v.sizes[0] || "M";
+    if (Array.isArray(v.sizes) && v.sizes.length > 0) {
+      selectedSizes[v.id] = v.sizes[0];
+    }
   });
 });
 
@@ -242,13 +172,10 @@ if (clubCountStat) {
   clubCountStat.textContent = `${clubsData.length} Clubs`;
 }
 
-function formatFCFA(amount) {
-  return Number(amount).toLocaleString("fr-FR") + " FCFA";
-}
-
 function buildWaUrl(clubName, variant, size) {
+  const sizePart = size ? `, Taille ${size}` : "";
   const msg = encodeURIComponent(
-    `Bonjour La boutique de Don Pierrot, je veux commander : ${variant.modelName} (${clubName}, Taille ${size}) à ${formatFCFA(variant.price)}.`
+    `Bonjour La boutique Mega Sport chez Don Pierro (Camp de Gaulle), je veux commander : ${variant.modelName} (${clubName}${sizePart}).`
   );
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
 }
@@ -260,7 +187,7 @@ function matchesStatusFilter(status) {
 function openLightbox(src, captionText) {
   if (!lightboxModal || !lightboxImg || !src) return;
   lightboxImg.src = src;
-  lightboxImg.alt = captionText || "Aperçu du maillot";
+  lightboxImg.alt = captionText || "Aperçu";
   if (lightboxCaption) {
     lightboxCaption.textContent = captionText || "";
   }
@@ -323,10 +250,7 @@ function renderClubsOverview() {
   }
 
   visibleClubs.forEach((clubObj) => {
-    const availableCount = clubObj.variants.filter((v) => v.status === "Disponible").length;
     const totalCount = clubObj.variants.length;
-    const minPrice = Math.min(...clubObj.variants.map((v) => v.price));
-    const hasAnyAvailable = availableCount > 0;
 
     const card = document.createElement("article");
     card.className = "jersey-card";
@@ -335,27 +259,26 @@ function renderClubsOverview() {
       <div class="card-visual">
         <img
           src="${clubObj.coverImage}"
-          alt="Maillots ${clubObj.club}"
+          alt="${clubObj.club}"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
         >
         <div class="img-placeholder" style="display:none;">
           <strong>${clubObj.club}</strong>
           Photo attendue : ${clubObj.coverImage}
         </div>
-        <span class="card-badge ${hasAnyAvailable ? "badge-dispo" : "badge-indispo"}">
-          ${hasAnyAvailable ? `${availableCount} dispo / ${totalCount} modèle(s)` : "Article indisponible"}
+        <span class="card-badge badge-dispo">
+          ${totalCount} article(s)
         </span>
       </div>
       <div class="card-body">
         <div class="card-top-row">
           <span class="club-tag">${clubObj.club}</span>
-          <span class="card-price">Dès ${formatFCFA(minPrice)}</span>
         </div>
         <h3 class="card-name">${clubObj.club}</h3>
-        <span class="card-subtitle-edition">${totalCount} maillot(s) au catalogue</span>
+        <span class="card-subtitle-edition">Maillots, vintage, survêtement &amp; enfant</span>
         <div class="card-cta">
           <button type="button" class="select-club-btn" data-club-id="${clubObj.id}">
-            Voir les maillots (${totalCount})
+            Voir les articles (${totalCount})
           </button>
         </div>
       </div>
@@ -366,7 +289,7 @@ function renderClubsOverview() {
       imgEl.addEventListener("click", (e) => {
         e.stopPropagation();
         if (imgEl.style.display !== "none" && imgEl.getAttribute("src")) {
-          openLightbox(imgEl.getAttribute("src"), `${clubObj.club} — Dès ${formatFCFA(minPrice)}`);
+          openLightbox(imgEl.getAttribute("src"), `${clubObj.club} - Camp de Gaulle`);
         }
       });
     }
@@ -397,7 +320,7 @@ function renderClubVariants() {
   if (clubBanner) clubBanner.classList.remove("hidden");
   if (quickBackBtn) quickBackBtn.classList.remove("hidden");
   if (selectedClubTitle) selectedClubTitle.textContent = clubObj.club;
-  if (sectionTitle) sectionTitle.textContent = `Maillots ${clubObj.club}`;
+  if (sectionTitle) sectionTitle.textContent = `Articles ${clubObj.club}`;
 
   const q = currentSearch.toLowerCase();
   const variants = clubObj.variants.filter((v) => {
@@ -412,34 +335,42 @@ function renderClubVariants() {
 
   if (resultCount) {
     resultCount.textContent =
-      variants.length === 1 ? "1 maillot affiché" : `${variants.length} maillots affichés`;
+      variants.length === 1 ? "1 article affiché" : `${variants.length} articles affichés`;
   }
 
   grid.innerHTML = "";
 
   if (variants.length === 0) {
-    grid.innerHTML = `<p class="empty-msg">Aucun maillot de ce club ne correspond à ce filtre.</p>`;
+    grid.innerHTML = `<p class="empty-msg">Aucun article de ce club ne correspond à ce filtre.</p>`;
     return;
   }
 
   variants.forEach((variant) => {
-    const isAvailable = variant.status === "Disponible";
-    const statusText = isAvailable ? "Disponible" : "Article indisponible";
-    const activeSize = selectedSizes[variant.id] || variant.sizes[0] || "M";
+    const hasSizes = Array.isArray(variant.sizes) && variant.sizes.length > 0;
+    const activeSize = hasSizes ? (selectedSizes[variant.id] || variant.sizes[0]) : "";
     const waLink = buildWaUrl(clubObj.club, variant, activeSize);
 
-    const sizeButtonsHtml = variant.sizes
-      .map(
-        (sz) => `
-        <button
-          type="button"
-          class="size-btn ${sz === activeSize ? "selected" : ""}"
-          data-variant-id="${variant.id}"
-          data-size="${sz}"
-        >${sz}</button>
+    const sizeButtonsHtml = hasSizes
+      ? variant.sizes
+          .map(
+            (sz) => `
+          <button
+            type="button"
+            class="size-btn ${sz === activeSize ? "selected" : ""}"
+            data-variant-id="${variant.id}"
+            data-size="${sz}"
+          >${sz}</button>
+        `
+          )
+          .join("")
+      : "";
+
+    const sizeBlockHtml = hasSizes
+      ? `
+        <span class="sizes-label">Taille :</span>
+        <div class="size-selector">${sizeButtonsHtml}</div>
       `
-      )
-      .join("");
+      : "";
 
     const card = document.createElement("article");
     card.className = "jersey-card";
@@ -455,25 +386,23 @@ function renderClubVariants() {
           <strong>${variant.modelName}</strong>
           Photo attendue : ${variant.image}
         </div>
-        <span class="card-badge ${isAvailable ? "badge-dispo" : "badge-indispo"}">
-          ${statusText}
+        <span class="card-badge badge-dispo">
+          Disponible
         </span>
       </div>
       <div class="card-body">
         <div class="card-top-row">
           <span class="club-tag">${variant.edition}</span>
-          <span class="card-price">${formatFCFA(variant.price)}</span>
         </div>
         <h3 class="card-name">${variant.modelName}</h3>
-        <span class="sizes-label">Taille :</span>
-        <div class="size-selector">${sizeButtonsHtml}</div>
+        ${sizeBlockHtml}
         <div class="card-cta">
           <a
-            href="${isAvailable ? waLink : "#"}"
-            target="${isAvailable ? "_blank" : "_self"}"
-            class="wa-btn ${isAvailable ? "" : "disabled"}"
+            href="${waLink}"
+            target="_blank"
+            class="wa-btn"
           >
-            ${isAvailable ? `Commander (${activeSize}) sur WhatsApp` : "Article indisponible"}
+            ${hasSizes ? `Commander (${activeSize}) sur WhatsApp` : "Commander sur WhatsApp"}
           </a>
         </div>
       </div>
@@ -484,7 +413,7 @@ function renderClubVariants() {
       imgEl.addEventListener("click", (e) => {
         e.stopPropagation();
         if (imgEl.style.display !== "none" && imgEl.getAttribute("src")) {
-          openLightbox(imgEl.getAttribute("src"), `${variant.modelName} — ${formatFCFA(variant.price)}`);
+          openLightbox(imgEl.getAttribute("src"), `${variant.modelName} - Camp de Gaulle`);
         }
       });
     }
